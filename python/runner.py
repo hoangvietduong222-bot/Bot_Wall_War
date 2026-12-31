@@ -1,0 +1,156 @@
+"""Vòng chơi — đã nâng cấp: tính ngân sách thời gian (safety margin 500ms), retry khi lỗi mạng, và log toàn bộ trận đấu ra JSONL."""
+
+from datetime import datetime
+import json
+import os
+import threading
+import time
+import traceback
+
+from model import scores
+from strategy import decide
+
+SAFETY_MARGIN_SEC = 0.5  # Dành sẵn 500ms cho độ trễ mạng & gửi POST
+LOGS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+
+
+class MatchLogger:
+    """Ghi log toàn bộ diễn biến từng ván ra file JSONL để debug/replay sau trận."""
+
+    def __init__(self, match_id):
+        os.makedirs(LOGS_DIR, exist_ok=True)
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        self.path = os.path.join(LOGS_DIR, f"match_{match_id}_{ts}.jsonl")
+
+    def log(self, record: dict):
+        try:
+            record.setdefault("ts", datetime.now().isoformat(timespec="milliseconds"))
+            with open(self.path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except OSError:
+            pass  # Không bao giờ làm crash bot vì lỗi ghi ổ đĩa
+
+
+class Bot(threading.Thread):
+    """Chơi mọi ván của đội (hoặc chỉ ván --match), lần lượt hỏi trạng thái và gửi hành động."""
+
+    def __init__(self, api, only=None):
+        super().__init__(daemon=True)
+        self.api, self.only = api, only
+        self.games = {}  # id -> dict trạng thái ván
+        self.msg = "Đang kết nối..."
+
+    def run(self):
+        last_list = 0.0
+        while True:
+            if not self.games or time.time() - last_list > 15:
+                last_list = time.time()
+                code, data = self.api.req("GET", "/matches")
+                if code == 200 and isinstance(data, dict) and "matches" in data:
+                    for g in data["matches"]:
+                        if self.only is None or g["id"] == self.only:
+                            self.games.setdefault(
+                                g["id"],
+                                {
+                                    "info": g,
+                                    "board": g["board"],
+                                    "turn": 0,
+                                    "last_seen_turn": -1,
+                                    "turn_seen_at": time.monotonic(),
+                                    "status": "Chờ",
+                                    "posted": None,
+                                    "done": False,
+                                    "log": "",
+                                    "logger": MatchLogger(g["id"]),
+                                },
+                            )
+                    self.msg = f"{len(self.games)} ván"
+                else:
+                    self.msg = f"GET /matches lỗi {code}: {data}"
+            active = [g for g in list(self.games.values()) if not g["done"]]
+            if not active:
+                time.sleep(2)
+            for g in active:
+                try:
+                    self.step(g)
+                except Exception as e:
+                    g["log"] = f"Lỗi: {e!r}"
+                    g["logger"].log({"event": "exception", "error": repr(e), "trace": traceback.format_exc()})
+
+    def step(self, g):
+        info = g["info"]
+        logger: MatchLogger = g["logger"]
+        code, data = self.api.req("GET", f"/matches/{info['id']}")
+        if code == 403 and "TooEarly" in str(data):
+            g["status"] = "Chưa bắt đầu"
+            return
+        if code != 200 or not isinstance(data, dict):
+            g["status"] = f"Lỗi {code}: {data}"
+            logger.log({"event": "get_error", "code": code, "data": str(data)})
+            return
+
+        board, t, turns = data["board"], data["turn"], info["turns"]
+        now_mono = time.monotonic()
+        if t != g["last_seen_turn"]:
+            g["last_seen_turn"] = t
+            g["turn_seen_at"] = now_mono
+
+        g["board"], g["turn"] = board, t
+        my_sc, opp_sc = scores(info, board)
+
+        if t >= turns:
+            g["done"], g["status"] = True, "Kết thúc"
+            logger.log({
+                "event": "match_end",
+                "turn": t,
+                "scores": {"me": my_sc, "opp": opp_sc},
+            })
+            return
+
+        cur = t + 1  # lượt đang diễn ra
+        mine = (cur % 2 == 1) == info["first"]  # đội đi trước chơi lượt lẻ
+        g["status"] = "Lượt của mình" if mine else "Lượt đối thủ"
+        if not mine or cur > turns or g["posted"] == t:
+            return
+        target = cur
+
+        # Tự động tính ngân sách thời gian còn lại của lượt với safety margin 500ms
+        turn_sec = float(info.get("turnSeconds", 5))
+        elapsed = time.monotonic() - g["turn_seen_at"]
+        rate_wait = self.api.next_slot_wait()
+        remaining = turn_sec - elapsed - SAFETY_MARGIN_SEC - rate_wait
+        budget = max(0.15, min(1.5, remaining))
+
+        t0 = time.perf_counter()
+        actions = decide(info, board, time_limit=budget, turn=t)
+        decide_ms = (time.perf_counter() - t0) * 1000.0
+
+        post_deadline = g["turn_seen_at"] + turn_sec - 0.1
+        code, res = self.api.req(
+            "POST",
+            f"/matches/{info['id']}",
+            {"turn": target, "actions": actions},
+            retries=3,
+            timeout=max(1.0, turn_sec * 0.5),
+            deadline=post_deadline,
+        )
+
+        # Chỉ đánh dấu đã gửi nếu thành công (200) hoặc lượt đã qua (400); nếu lỗi mạng/5xx thì giữ nguyên để retry!
+        if code in (200, 400):
+            g["posted"] = t
+
+        g["log"] = f"Lượt {target} ({decide_ms:.0f}ms): {'OK' if code == 200 else f'{code} {res}'}"
+        logger.log({
+            "event": "turn_post",
+            "turn": t,
+            "target_turn": target,
+            "scores": {"me": my_sc, "opp": opp_sc},
+            "budget_ms": round(budget * 1000.0, 1),
+            "decide_ms": round(decide_ms, 2),
+            "actions": actions,
+            "post_code": code,
+            "post_res": res if isinstance(res, (dict, list)) else str(res),
+            "walls": board.get("walls"),
+            "territories": board.get("territories"),
+            "masons": board.get("masons"),
+        })

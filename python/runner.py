@@ -43,7 +43,9 @@ class Bot(threading.Thread):
     def run(self):
         last_list = 0.0
         while True:
-            if not self.games or time.time() - last_list > 15:
+            active = [g for g in list(self.games.values()) if not g["done"]]
+            poll_interval = 3.0 if not active else 15.0
+            if not self.games or time.time() - last_list > poll_interval:
                 last_list = time.time()
                 code, data = self.api.req("GET", "/matches")
                 if code == 200 and isinstance(data, dict) and "matches" in data:
@@ -67,9 +69,9 @@ class Bot(threading.Thread):
                     self.msg = f"{len(self.games)} ván"
                 else:
                     self.msg = f"GET /matches lỗi {code}: {data}"
-            active = [g for g in list(self.games.values()) if not g["done"]]
+                active = [g for g in list(self.games.values()) if not g["done"]]
             if not active:
-                time.sleep(2)
+                time.sleep(1.0)
             for g in active:
                 try:
                     self.step(g)

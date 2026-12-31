@@ -10,7 +10,7 @@ from gui import App
 from runner import Bot
 
 SERVER = "https://procon-server.2nghin0tram16.workers.dev"
-TOKEN = ""  # dán token của đội vào đây, hoặc chạy với --token
+TOKEN = "team_SBdFm3jnXEUooOHaPbROLtpm9qgMBnZyqA-A0c5uFAY"  # dán token của đội vào đây, hoặc chạy với --token
 
 
 def main():

@@ -45,7 +45,9 @@ class Opening(bot_v81.Guard):
     def plan(self, game, board, t, end, info):
         if t < 2:
             self.row = lookup(game, board, t)
-        if self.policy == "prior" and self.row and 2 <= t < 20:
+        if self.policy == "prior":
+            if not self.row or t < 2 or t >= 20:
+                return super().plan(game, board, t, end, info)
             mode = self.mode(info)
             previous = self.opening
             self.opening = self.row[mode]

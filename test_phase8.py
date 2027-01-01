@@ -125,3 +125,11 @@ class OpeningTests(unittest.TestCase):
         self.assertEqual(player.mode(info), "neutral")
         player.memory.errors["farm"] = -1
         self.assertEqual(player.mode(info), "farm")
+
+    def test_prior_control_waits_for_observations(self):
+        sim = match()
+        sim.turns = 100
+        info = {}
+        with patch.object(bot_v9, "lookup", return_value={"neutral":"raid"}):
+            choose(bot_v9.Opening("prior"), sim, info)
+        self.assertNotIn("adaptive", info)

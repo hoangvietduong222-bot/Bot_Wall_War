@@ -1,0 +1,506 @@
+{
+  "086ceb26fb30ecab29704882-20000000000000004400000000000000080000-0": {
+    "attack": "settle",
+    "castle": "raid",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "086ceb26fb30ecab29704882-20000000000000004400000000000000080000-1": {
+    "attack": "block",
+    "castle": "settle",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "086ceb26fb30ecab29704882-4000020080000400000000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "086ceb26fb30ecab29704882-4000020080000400000000000000-1": {
+    "attack": "settle",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "rim"
+  },
+  "20115079eb9f598bff50d117-101000000000000000000000001010000000-0": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "20115079eb9f598bff50d117-101000000000000000000000001010000000-1": {
+    "attack": "raid",
+    "castle": "raid",
+    "farm": "raid",
+    "neutral": "raid",
+    "wall": "raid"
+  },
+  "20115079eb9f598bff50d117-8000000008200000000200000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "20115079eb9f598bff50d117-8000000008200000000200000000000-1": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "25d0841fc5f8a5188f0f9f36-10000000000400000000082000000000400000000010000000000000000000000000000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "25d0841fc5f8a5188f0f9f36-10000000000400000000082000000000400000000010000000000000000000000000000000000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "25d0841fc5f8a5188f0f9f36-400010000000000000000000000000000000000000000001000100000000000000000000000000000000000000000010000400000-0": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "block",
+    "wall": "rim"
+  },
+  "25d0841fc5f8a5188f0f9f36-400010000000000000000000000000000000000000000001000100000000000000000000000000000000000000000010000400000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "27341e4682a548f638016241-200000012000-0": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "block"
+  },
+  "27341e4682a548f638016241-200000012000-1": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "27341e4682a548f638016241-900000008000000000000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "27341e4682a548f638016241-900000008000000000000000000-1": {
+    "attack": "rim",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "29737628a6c36128abe664a9-800000000010000002000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "29737628a6c36128abe664a9-800000000010000002000000000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "29737628a6c36128abe664a9-80000010000000000200000000000000000000000000000-0": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "29737628a6c36128abe664a9-80000010000000000200000000000000000000000000000-1": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "2e6da7ff9a9ae92053ac6efd-10000040000000020000000000000000000000-0": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "block"
+  },
+  "2e6da7ff9a9ae92053ac6efd-10000040000000020000000000000000000000-1": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "2e6da7ff9a9ae92053ac6efd-80000000040000100000-0": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "2e6da7ff9a9ae92053ac6efd-80000000040000100000-1": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "3e23399bf98e3bbe1d72ca85-100000000000040000000000000002000000080000000000-0": {
+    "attack": "rim",
+    "castle": "raid",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "3e23399bf98e3bbe1d72ca85-100000000000040000000000000002000000080000000000-1": {
+    "attack": "raid",
+    "castle": "raid",
+    "farm": "raid",
+    "neutral": "raid",
+    "wall": "raid"
+  },
+  "3e23399bf98e3bbe1d72ca85-20000000800000000000000040000000000010000000000000000000000000-0": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "3e23399bf98e3bbe1d72ca85-20000000800000000000000040000000000010000000000000000000000000-1": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "53ef8fadcf473fa0955bb0ca-400000080020000004000000000000000000000000000-0": {
+    "attack": "block",
+    "castle": "settle",
+    "farm": "block",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "53ef8fadcf473fa0955bb0ca-400000080020000004000000000000000000000000000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "53ef8fadcf473fa0955bb0ca-800000000000000000000000000004400000000000000000000000000002000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "53ef8fadcf473fa0955bb0ca-800000000000000000000000000004400000000000000000000000000002000000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "61ce726bf5824216a261e758-800200008000000000000000000000000000000000000200008002000000000000000000000000000000000000000000000000000-0": {
+    "attack": "block",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "block",
+    "wall": "raid"
+  },
+  "61ce726bf5824216a261e758-800200008000000000000000000000000000000000000200008002000000000000000000000000000000000000000000000000000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "61ce726bf5824216a261e758-808000000000000000000000000000000000000000008200000000000000000000000000000000000000000202000000000000000000000000000000000-0": {
+    "attack": "block",
+    "castle": "rim",
+    "farm": "block",
+    "neutral": "rim",
+    "wall": "raid"
+  },
+  "61ce726bf5824216a261e758-808000000000000000000000000000000000000000008200000000000000000000000000000000000000000202000000000000000000000000000000000-1": {
+    "attack": "block",
+    "castle": "raid",
+    "farm": "block",
+    "neutral": "raid",
+    "wall": "raid"
+  },
+  "7e2a8308bb66bd2b3f993586-10010000000000000000000000000000000000000000010010000-0": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "7e2a8308bb66bd2b3f993586-10010000000000000000000000000000000000000000010010000-1": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "7e2a8308bb66bd2b3f993586-400000044000000400000000000000000000-0": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "7e2a8308bb66bd2b3f993586-400000044000000400000000000000000000-1": {
+    "attack": "spread",
+    "castle": "spread",
+    "farm": "spread",
+    "neutral": "spread",
+    "wall": "spread"
+  },
+  "87993eb0578166e33665f3c9-100000000000000000000010000-0": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "87993eb0578166e33665f3c9-100000000000000000000010000-1": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "87993eb0578166e33665f3c9-10100000000000000-0": {
+    "attack": "raid",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "87993eb0578166e33665f3c9-10100000000000000-1": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "a7d3ee1d40e14e74989eae3d-800200080000000000000000000000000000002000800200000000000000000000000000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "settle"
+  },
+  "a7d3ee1d40e14e74989eae3d-800200080000000000000000000000000000002000800200000000000000000000000000000000-1": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "rim",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "a7d3ee1d40e14e74989eae3d-808000000000000000000000000000000000082000000000000000000000000000000000020200000000000000000-0": {
+    "attack": "settle",
+    "castle": "block",
+    "farm": "settle",
+    "neutral": "block",
+    "wall": "settle"
+  },
+  "a7d3ee1d40e14e74989eae3d-808000000000000000000000000000000000082000000000000000000000000000000000020200000000000000000-1": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "ba66af8928133fc12149c4f2-400000000000000000000044000000000000000000000400000-0": {
+    "attack": "spread",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "ba66af8928133fc12149c4f2-400000000000000000000044000000000000000000000400000-1": {
+    "attack": "block",
+    "castle": "settle",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "ba66af8928133fc12149c4f2-400000400400000400000000000000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "ba66af8928133fc12149c4f2-400000400400000400000000000000000000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "c39e5ee862c18ad13311d853-100000000000000000040000000000000000010000000000000000000000000000000000000000000000000000000000010000040000100000000000-0": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "c39e5ee862c18ad13311d853-100000000000000000040000000000000000010000000000000000000000000000000000000000000000000000000000010000040000100000000000-1": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "c39e5ee862c18ad13311d853-10000040000100000000000000000000000000000000000000000000000000000000000100000000000000000040000000000000000010000000000000000000000000000000000000-0": {
+    "attack": "rim",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "c39e5ee862c18ad13311d853-10000040000100000000000000000000000000000000000000000000000000000000000100000000000000000040000000000000000010000000000000000000000000000000000000-1": {
+    "attack": "block",
+    "castle": "settle",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "c3fa98d71b2e47f75b814d56-1010000000000000000000101000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "c3fa98d71b2e47f75b814d56-1010000000000000000000101000-1": {
+    "attack": "raid",
+    "castle": "raid",
+    "farm": "raid",
+    "neutral": "raid",
+    "wall": "raid"
+  },
+  "c3fa98d71b2e47f75b814d56-200000008200000008000000-0": {
+    "attack": "rim",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "c3fa98d71b2e47f75b814d56-200000008200000008000000-1": {
+    "attack": "raid",
+    "castle": "rim",
+    "farm": "raid",
+    "neutral": "rim",
+    "wall": "rim"
+  },
+  "dfaca7eb500203eedc9d0488-10000000000004000000000008200000000000400000000000100000000000000000000000000000000000000000000000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "dfaca7eb500203eedc9d0488-10000000000004000000000008200000000000400000000000100000000000000000000000000000000000000000000000000000-1": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "dfaca7eb500203eedc9d0488-100001000000000000000000000000000000000000000000000000000000000100010000000000000000000000000000000000000000000000000000000001000010000000000000-0": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "dfaca7eb500203eedc9d0488-100001000000000000000000000000000000000000000000000000000000000100010000000000000000000000000000000000000000000000000000000001000010000000000000-1": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "e755b1a565e6bb85295620af-40010000000000000000000000000000000000000000000000000000000100040000-0": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "e755b1a565e6bb85295620af-40010000000000000000000000000000000000000000000000000000000100040000-1": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "e755b1a565e6bb85295620af-8000000000008200000000000200000000000000000000000-0": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "e755b1a565e6bb85295620af-8000000000008200000000000200000000000000000000000-1": {
+    "attack": "settle",
+    "castle": "settle",
+    "farm": "settle",
+    "neutral": "settle",
+    "wall": "settle"
+  },
+  "eb2b81abf8b0f856d85ecb5f-400000000000000000008000000000000008000000000000000020000200400000000-0": {
+    "attack": "rim",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "eb2b81abf8b0f856d85ecb5f-400000000000000000008000000000000008000000000000000020000200400000000-1": {
+    "attack": "block",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "eb2b81abf8b0f856d85ecb5f-400800008000000000000000020000000000000020000000000000000000400000000000000000000000000000000000000000-0": {
+    "attack": "block",
+    "castle": "block",
+    "farm": "block",
+    "neutral": "block",
+    "wall": "block"
+  },
+  "eb2b81abf8b0f856d85ecb5f-400800008000000000000000020000000000000020000000000000000000400000000000000000000000000000000000000000-1": {
+    "attack": "block",
+    "castle": "rim",
+    "farm": "rim",
+    "neutral": "rim",
+    "wall": "block"
+  }
+}

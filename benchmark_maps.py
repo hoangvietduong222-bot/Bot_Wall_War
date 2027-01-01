@@ -13,7 +13,8 @@ from simulator import WallWarSimulator, compare_two_game_match
 
 BONUS = dict(wall=10, territory=30, castle=100)
 MAPS = [f"{family}{n}" for family in "ABC" for n in (11, 13, 15, 17, 21, 25)]
-BOTS = ("v5.1", "v6", "v6.1", "v7", "v7-no-book", "v7.1", "v8", "v8-early")
+ROUTED = ("v7.1", "v8", "v8-early", "v8.1", "v9", "v9-single", "v9-condition", "v9-prior")
+BOTS = ("v5.1", "v6", "v6.1", "v7", "v7-no-book", *ROUTED)
 
 
 class AllyBuildSimulator(WallWarSimulator):
@@ -71,6 +72,12 @@ def player(version, root, initial):
     if version in ("v8", "v8-early"):
         import bot_v8
         return bot_v8.Player() if version == "v8" else bot_v8.EarlyPlayer()
+    if version == "v8.1":
+        import bot_v81
+        return bot_v81.Player()
+    if version == "v9" or version.startswith("v9-"):
+        import bot_v9
+        return bot_v9.Player(version.partition("-")[2] or "robust")
     raise ValueError(version)
 
 
@@ -79,9 +86,10 @@ def outcome(winner, team):
 
 
 def match(task):
-    root, name, a, b, side, rule = task
+    root, name, a, b, side, rule, *variant = task
+    maps = variant[0] if variant else root
     engine = AllyBuildSimulator if rule == "ally" else WallWarSimulator
-    start = json.loads((root/"map"/(name+".json")).read_bytes())["board"]
+    start = json.loads((maps/"map"/(name+".json")).read_bytes())["board"]
     games, rows = [], []
     for first in (1, 2):
         sim = engine.from_api_board(dict(first=first == 1, turns=100, bonus=BONUS), start)
@@ -90,11 +98,11 @@ def match(task):
         players = {i: player(version, root, sim.get_board_for_team(i))
                    for i, version in ((side,a), (rival,b))}
         profile = getattr(players[rival], "key", "")
-        if b == "atlas" and not profile.startswith(name):
+        if b == "atlas" and (profile != "other" if variant else not profile.startswith(name)):
             raise ValueError((profile, name))
         times = {1: [], 2: []}
         blocked = repeats = moves = branches = book = failures = fallbacks = idle = 0
-        checks = overrides = late_changes = 0
+        checks = overrides = late_changes = alerts = rescues = adaptive = changes = conditioned = 0
         route = ""
         previous = set()
         snapshots = {}
@@ -126,10 +134,15 @@ def match(task):
                     blocked += 1
             fallbacks += bool(details.get("reason"))
             if team == side:
-                if a in ("v7.1", "v8", "v8-early"):
+                if a in ROUTED:
                     if details["terrain"] != name or (route and route != details["route"]):
                         raise ValueError((name, route, details))
                     route = details["route"]
+                    alerts += bool(details.get("alert"))
+                    rescues += bool(details.get("rescue"))
+                    adaptive += bool(details.get("adaptive"))
+                    changes += bool(details.get("opening_change"))
+                    conditioned += details.get("adaptive", "neutral") != "neutral"
                     checks += details.get("scenarios", 0)
                     overrides += bool(details.get("override"))
                     late_changes += t >= 80 and bool(details.get("override"))
@@ -145,13 +158,15 @@ def match(task):
             failures += failed
             if hasattr(bot, "confirm"):
                 bot.confirm(t, not failed)
-            if sim.turn in (20, 50, 80):
+            if sim.turn in (20, 50, 60, 80):
                 left, right = sim.get_scores()
                 snapshots[f"margin_{sim.turn}"] = (left-right)*(1 if side == 1 else -1)
         own, opp = sim.get_score_breakdown(side), sim.get_score_breakdown(rival)
         me, them = times[side], times[rival]
         rows.append(dict(map=name, bot=a, opponent=b, rule=rule, team=side, first=int(first == side),
                          route=route, scenarios=checks, overrides=overrides, late_changes=late_changes,
+                         alerts=alerts, rescues=rescues, adaptive=adaptive,
+                         opening_changes=changes, conditioned=conditioned,
                          profile=profile, score=own.total, opp_score=opp.total,
                          margin=own.total-opp.total, wall_diff=own.wall-opp.wall,
                          territory_diff=own.territory-opp.territory, castle_diff=own.castle-opp.castle,
@@ -170,6 +185,7 @@ def match(task):
 def run():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, required=True)
+    ap.add_argument("--variants", type=Path, help="Read held-out maps from this root, expecting generic ATLAS")
     ap.add_argument("--maps", nargs="+", choices=MAPS, default=MAPS)
     ap.add_argument("--bots", nargs="+", choices=BOTS, default=["v6.1", "v7"])
     ap.add_argument("--opponents", nargs="+", choices=[*BOTS, "atlas"], default=["v5.1", "v6", "atlas"])
@@ -180,11 +196,14 @@ def run():
     tasks = [(args.root.resolve(), n, a, b, side, rule)
              for b in args.opponents for n in args.maps for a in args.bots if a != b
              for rule in (args.rules if b == "atlas" else ["repo"]) for side in (1, 2)]
+    if args.variants:
+        tasks = [(*t, args.variants.resolve()) for t in tasks]
     args.csv.parent.mkdir(exist_ok=True, parents=True)
     saved = args.csv.with_suffix(".matches")
     saved.mkdir(exist_ok=True)
     def path(t):
-        return saved/("_".join(map(str,t[1:]))+".json")
+        prefix = "variant_" if args.variants else ""
+        return saved/(prefix + "_".join(map(str,t[1:6]))+".json")
     missing = [t for t in tasks if not path(t).exists()]
     with ProcessPoolExecutor(args.workers) as pool:
         for i, (task, rows) in enumerate(zip(missing, pool.map(match, missing)), 1):

@@ -16,9 +16,12 @@ import bot_v61
 import bot_v7
 import bot_v71
 import bot_v8
+import bot_v81
+import bot_v9
 
 PLAYERS = {"v6": bot_v6.Player, "v6.1": bot_v61.Player, "v7": bot_v7.Player,
-           "v7.1": bot_v71.Player, "v8": bot_v8.Player}
+           "v7.1": bot_v71.Player, "v8": bot_v8.Player,
+           "v8.1": bot_v81.Player, "v9": bot_v9.Player}
 POLICIES = {"v3": strategy.decide, "v5": bot_v5.decide, "v5.1": bot_v51.decide}
 
 SAFETY_MARGIN_SEC = 0.5  # Dành sẵn 500ms cho độ trễ mạng & gửi POST
@@ -176,6 +179,10 @@ class Bot(threading.Thread):
             "route": diagnostics.get("route"),
             "scenarios": diagnostics.get("scenarios"),
             "override": diagnostics.get("override"),
+            "alert": diagnostics.get("alert"),
+            "rescue": diagnostics.get("rescue"),
+            "adaptive": diagnostics.get("adaptive"),
+            "opening_change": diagnostics.get("opening_change"),
             "prediction_loss": diagnostics.get("loss"),
             "fallback_reason": diagnostics.get("reason"),
             "turn": t,

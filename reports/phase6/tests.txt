@@ -1,0 +1,40 @@
+test_book_side_initiative_and_fallback (test_phase6.NewPlayerTests.test_book_side_initiative_and_fallback) ... ok
+test_cli_and_interleaved_games (test_phase6.NewPlayerTests.test_cli_and_interleaved_games) ... ok
+test_deadline_and_endgame (test_phase6.NewPlayerTests.test_deadline_and_endgame) ... ok
+test_retry_rejection_and_gap (test_phase6.NewPlayerTests.test_retry_rejection_and_gap) ... ok
+test_trained_openings (test_phase6.NewPlayerTests.test_trained_openings) ... ok
+test_ally_build_rule_both_sides (test_phase6.RolloutTests.test_ally_build_rule_both_sides) ... ok
+test_destroy_build_and_persistent_territory (test_phase6.RolloutTests.test_destroy_build_and_persistent_territory) ... ok
+test_terminal_perspective_and_cutoff (test_phase6.RolloutTests.test_terminal_perspective_and_cutoff) ... ok
+test_trajectory_matches_simulator (test_phase6.RolloutTests.test_trajectory_matches_simulator) ... ok
+test_build_before_move_cannot_build_on_vacating_mason (test_simulator.TestActionOrderAndMovement.test_build_before_move_cannot_build_on_vacating_mason)
+Mason 2 moves away from (2, 1), but Mason 1 tries to BUILD on (2, 1). ... ok
+test_build_on_pond_allowed_castle_forbidden (test_simulator.TestActionOrderAndMovement.test_build_on_pond_allowed_castle_forbidden)
+Building on Pond is allowed; building on Castle is forbidden. ... ok
+test_destroy_then_build_same_cell (test_simulator.TestActionOrderAndMovement.test_destroy_then_build_same_cell)
+Mason 1 destroys opponent wall at (2, 1); Mason 2 builds own wall at (2, 1). ... ok
+test_destroy_then_move_into_same_cell (test_simulator.TestActionOrderAndMovement.test_destroy_then_move_into_same_cell)
+Mason 1 destroys opponent wall at (2, 1); Mason 2 moves into (2, 1). ... ok
+test_move_cannot_enter_prev_turn_mason_cell (test_simulator.TestActionOrderAndMovement.test_move_cannot_enter_prev_turn_mason_cell)
+Mason 1 cannot move into (2, 1) even though Mason 2 is moving out of (2, 1). ... ok
+test_move_collision_neither_moves (test_simulator.TestActionOrderAndMovement.test_move_collision_neither_moves)
+Two masons targeting the same empty cell -> neither moves. ... ok
+test_border_touching_not_enclosed (test_simulator.TestEnclosuresAndTerritories.test_border_touching_not_enclosed)
+A region touching the board edge is NOT enclosed. ... ok
+test_build_and_destroy_wall_on_open_territory_loses_territory (test_simulator.TestEnclosuresAndTerritories.test_build_and_destroy_wall_on_open_territory_loses_territory)
+Building a wall on own open territory removes it; destroying it does NOT restore it. ... ok
+test_diagonal_8dir_enclosure (test_simulator.TestEnclosuresAndTerritories.test_diagonal_8dir_enclosure)
+Hình 2: Walls connected only diagonally enclose the interior diamond. ... ok
+test_enclosure_includes_castle_pond_and_opponent_wall (test_simulator.TestEnclosuresAndTerritories.test_enclosure_includes_castle_pond_and_opponent_wall)
+Hình 3 & 4: Castle, Pond, and opponent wall inside enclosure all become territory. ... ok
+test_nested_enclosures_and_breaking_outer_wall (test_simulator.TestEnclosuresAndTerritories.test_nested_enclosures_and_breaking_outer_wall)
+Hình 5, 6, 7, 8, 9: ... ok
+test_perspective_board_for_team2_and_run_match (test_simulator.TestScoringAndPerspective.test_perspective_board_for_team2_and_run_match)
+get_board_for_team(2) flips masons, walls, territories; run_match completes cleanly. ... ok
+test_tie_breaking_and_two_game_match (test_simulator.TestScoringAndPerspective.test_tie_breaking_and_two_game_match)
+Tie-break order: total -> castle -> territory -> 0. ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 4.203s
+
+OK

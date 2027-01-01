@@ -13,7 +13,7 @@ from simulator import WallWarSimulator, compare_two_game_match
 
 BONUS = dict(wall=10, territory=30, castle=100)
 MAPS = [f"{family}{n}" for family in "ABC" for n in (11, 13, 15, 17, 21, 25)]
-BOTS = ("v5.1", "v6", "v6.1", "v7", "v7-no-book")
+BOTS = ("v5.1", "v6", "v6.1", "v7", "v7-no-book", "v7.1", "v8")
 
 
 class AllyBuildSimulator(WallWarSimulator):
@@ -65,6 +65,12 @@ def player(version, root, initial):
     if version in ("v7", "v7-no-book"):
         import bot_v7
         return bot_v7.Player(use_book=version == "v7")
+    if version == "v7.1":
+        import bot_v71
+        return bot_v71.Player()
+    if version == "v8":
+        import bot_v8
+        return bot_v8.Player()
     raise ValueError(version)
 
 
@@ -88,6 +94,8 @@ def match(task):
             raise ValueError((profile, name))
         times = {1: [], 2: []}
         blocked = repeats = moves = branches = book = failures = fallbacks = idle = 0
+        checks = overrides = late_changes = 0
+        route = ""
         previous = set()
         snapshots = {}
         while not sim.is_finished():
@@ -118,6 +126,13 @@ def match(task):
                     blocked += 1
             fallbacks += bool(details.get("reason"))
             if team == side:
+                if a in ("v7.1", "v8"):
+                    if details["terrain"] != name or (route and route != details["route"]):
+                        raise ValueError((name, route, details))
+                    route = details["route"]
+                    checks += details.get("scenarios", 0)
+                    overrides += bool(details.get("override"))
+                    late_changes += t >= 80 and bool(details.get("override"))
                 repeats += len(previous & targets)
                 previous = targets
                 branches += details.get("branches", 0)
@@ -136,6 +151,7 @@ def match(task):
         own, opp = sim.get_score_breakdown(side), sim.get_score_breakdown(rival)
         me, them = times[side], times[rival]
         rows.append(dict(map=name, bot=a, opponent=b, rule=rule, team=side, first=int(first == side),
+                         route=route, scenarios=checks, overrides=overrides, late_changes=late_changes,
                          profile=profile, score=own.total, opp_score=opp.total,
                          margin=own.total-opp.total, wall_diff=own.wall-opp.wall,
                          territory_diff=own.territory-opp.territory, castle_diff=own.castle-opp.castle,

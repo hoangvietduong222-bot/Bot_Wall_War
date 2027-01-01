@@ -84,7 +84,7 @@ class Routing(unittest.TestCase):
 
 class Defense(unittest.TestCase):
     def test_window_retry_and_expired_budget(self):
-        for name, window in (("A11",20),("B11",30)):
+        for name, window in (("A11",20),("B11",12)):
             with patch.object(bot_v71, "identify", return_value=name):
                 for left in (window+2, window, 6, 2):
                     sim = match()
@@ -98,6 +98,16 @@ class Defense(unittest.TestCase):
                 info = {}
                 choose(bot_v8.Player(),match(),info,0)
                 self.assertEqual(info['reason'], 'deadline')
+
+    def test_control_window(self):
+        with patch.object(bot_v71, "identify", return_value="B11"):
+            sim = match()
+            sim.turn = sim.turns-30
+            normal, early = {}, {}
+            choose(bot_v8.Player(),sim,normal)
+            choose(bot_v8.EarlyPlayer(),sim,early)
+            self.assertNotIn("scenarios", normal)
+            self.assertGreater(early["scenarios"], 0)
 
     def test_dependent_actions_and_own_demolition(self):
         sim = WallWarSimulator(5, 3, [[0]*5 for _ in range(3)],

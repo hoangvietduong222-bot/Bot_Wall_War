@@ -87,7 +87,7 @@ def estimate(f, after, reply, remaining, end):
     return result
 
 
-def defend(f, s, board, actions, remaining, model, end, info):
+def defend(f, s, board, actions, remaining, model, end, info, retention=0.45):
     """Keep the incumbent unless a complete panel of replies favours a change."""
     base = encode(s, f.w, actions)
     options = {base: apply_root(f, s, base)}
@@ -127,7 +127,7 @@ def defend(f, s, board, actions, remaining, model, end, info):
             expected = 0.5 * (results[0] + sum(results)/len(results))
             value = (1-risk)*expected + risk*min(results) - 0.15*f.score(after)
             if orders == base:
-                value += 0.45 * f.land
+                value += retention * f.land
         if best is None or value > best:
             best, choice = value, orders
     info["override"] = choice != base
@@ -135,9 +135,11 @@ def defend(f, s, board, actions, remaining, model, end, info):
 
 
 class CounterPlayer(bot_v7.Player):
-    def __init__(self, family):
+    def __init__(self, family, early=False):
         super().__init__()
         self.family = family
+        self.window = (30 if early else 12) if family == "B" else 20
+        self.retention = 1.5 if family == "B" and not early else 0.45
 
     def plan(self, game, board, t, end, info):
         if self.family == "A":
@@ -145,11 +147,10 @@ class CounterPlayer(bot_v7.Player):
         else:
             base = super().plan(game, board, t, end, info)
         remaining = game["turns"] - t
-        window = 30 if self.family == "B" else 20
-        if remaining > window or remaining <= 1 or info.get("reason") or perf_counter() >= end:
+        if remaining > self.window or remaining <= 1 or info.get("reason") or perf_counter() >= end:
             return base
         return defend(field(board, game["bonus"]), read(board), board, base, remaining,
-                      info["model"], end, info)
+                      info["model"], end, info, self.retention)
 
 
 class Player(bot_v71.Player):
@@ -157,4 +158,12 @@ class Player(bot_v71.Player):
         **bot_v71.Player.routes,
         "A": ("v6.1+defense", lambda: CounterPlayer("A")),
         "B": ("v7+defense", lambda: CounterPlayer("B")),
+    }
+
+
+class EarlyPlayer(Player):
+    """Benchmark control, using the original 30-ply defense window on B."""
+    routes = {
+        **Player.routes,
+        "B": ("v7+defense", lambda: CounterPlayer("B", early=True)),
     }

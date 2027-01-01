@@ -1,8 +1,10 @@
 # Bot WallWar
 
+[Báo cáo V7.1 và V8](reports/phase7/README.md) · [Bảng kết quả tương tác](reports/phase7/index.html) · [792 ván chính](reports/phase7/games.csv) · [144 ván đối chứng](reports/phase7/control.csv)
+
 [Đọc báo cáo V6.1 và V7](reports/phase6/README.md) · [Mở bảng tra cứu ngoại tuyến](reports/phase6/index.html) · [Tải kết quả từng ván](reports/phase6/games.csv)
 
-Ứng dụng Python dùng V5.1 theo mặc định. Chọn `--bot v6.1` để giảm lặp lệnh ở vùng tranh chấp, hoặc `--bot v7` để dùng sách khai cuộc và mô phỏng tối đa bảy lượt riêng. V5.1 và V6 là hai bản đối chứng. Bot thi đấu không cần mã nguồn ATLAS hoặc thư mục bản đồ.
+Ứng dụng Python dùng V5.1 theo mặc định. Chọn `--bot v7.1` để tự động dùng V6.1 cho nhóm A, V7 cho B và V6 cho C. Chọn `--bot v8` để kiểm tra thêm nhiều phương án phản công cuối ván trên A và B. Hai bản đều quay về V5.1 khi gặp sân lạ. Giữ tệp `python/terrain.json` để nhận dạng 18 sân. Bot thi đấu không cần mã nguồn ATLAS hoặc thư mục bản đồ.
 
 ## Kiểm tra ngoại tuyến
 
@@ -11,23 +13,24 @@ Dùng Python 3.12, chỉ cần thư viện chuẩn. Chạy ở thư mục gốc 
 ```sh
 python3 -B -m unittest discover -v
 python3 -B report_maps.py --verify
+python3 -B report_phase7.py --verify
 python3 -B python/main.py --help
 ```
 
 `benchmark_maps.py` dùng các sân người dùng cung cấp. Ví dụ thử riêng B17 khi đã có `map/B17.json` trong thư mục gốc của bộ sân.
 
 ```sh
-python3 -B benchmark_maps.py --root ../atlas-check --bots v7 --opponents v6 --maps B17 --csv results/b17.csv
+python3 -B benchmark_maps.py --root ../atlas-check --bots v7.1 v8 --opponents v6 v6.1 v7 --maps B17 --csv results/b17.csv
 ```
 
-Mỗi tệp CSV có thư mục `.matches` cùng tên chứa kết quả từng trận. Chạy lại cùng lệnh để tiếp tục lượt đo bị ngắt. Khi thay đổi mã bot, dữ liệu bản đồ hoặc tham số thi đấu, dùng tên CSV mới để tránh sử dụng kết quả cũ. Xem [hướng dẫn tái lập](reports/phase6/README.md#tai-lap) để chạy đủ 18 sân. `benchmark.py` vẫn dùng lịch V3 gặp V2 trên bản đồ ngẫu nhiên.
+Mỗi tệp CSV có thư mục `.matches` cùng tên chứa kết quả từng trận. Chạy lại cùng lệnh để tiếp tục lượt đo bị ngắt. Khi thay đổi mã bot, dữ liệu bản đồ hoặc tham số thi đấu, dùng tên CSV mới để tránh sử dụng kết quả cũ. Xem [hướng dẫn tái lập](reports/phase7/README.md#tai-lap) để chạy đủ 18 sân. `benchmark.py` vẫn dùng lịch V3 gặp V2 trên bản đồ ngẫu nhiên.
 
 ## Chạy ứng dụng
 
 Cần Tkinter, màn hình và token hợp lệ. Ứng dụng gửi lệnh thật. Chỉ dùng địa chỉ máy chủ đã xác minh. Thu hồi token cũ từng nằm trong lịch sử Git trước khi thi. Lưu token mới trong biến môi trường `WALLWAR_TOKEN` của phiên làm việc, tránh ghi token vào mã hoặc lịch sử lệnh.
 
 ```sh
-python3 -B python/main.py --bot v7
+python3 -B python/main.py --bot v8
 ```
 
-Có thể thêm `--match ID` để chỉ chạy một ván. Đổi sang `--bot v6.1`, `--bot v6`, `--bot v5.1`, `--bot v5` hoặc `--bot v3` khi cần. Runner khởi tạo bộ nhớ riêng cho từng ván và chỉ xác nhận lệnh sau HTTP 200.
+Có thể thêm `--match ID` để chỉ chạy một ván. Đổi sang `--bot v7.1`, `--bot v7`, `--bot v6.1`, `--bot v6`, `--bot v5.1`, `--bot v5` hoặc `--bot v3` khi cần. Runner khởi tạo bộ nhớ riêng cho từng ván và chỉ xác nhận lệnh sau HTTP 200.

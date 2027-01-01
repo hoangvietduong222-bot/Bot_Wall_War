@@ -13,7 +13,7 @@ from simulator import WallWarSimulator, compare_two_game_match
 
 BONUS = dict(wall=10, territory=30, castle=100)
 MAPS = [f"{family}{n}" for family in "ABC" for n in (11, 13, 15, 17, 21, 25)]
-BOTS = ("v5.1", "v6", "v6.1", "v7", "v7-no-book", "v7.1", "v8")
+BOTS = ("v5.1", "v6", "v6.1", "v7", "v7-no-book", "v7.1", "v8", "v8-early")
 
 
 class AllyBuildSimulator(WallWarSimulator):
@@ -68,9 +68,9 @@ def player(version, root, initial):
     if version == "v7.1":
         import bot_v71
         return bot_v71.Player()
-    if version == "v8":
+    if version in ("v8", "v8-early"):
         import bot_v8
-        return bot_v8.Player()
+        return bot_v8.Player() if version == "v8" else bot_v8.EarlyPlayer()
     raise ValueError(version)
 
 
@@ -126,7 +126,7 @@ def match(task):
                     blocked += 1
             fallbacks += bool(details.get("reason"))
             if team == side:
-                if a in ("v7.1", "v8"):
+                if a in ("v7.1", "v8", "v8-early"):
                     if details["terrain"] != name or (route and route != details["route"]):
                         raise ValueError((name, route, details))
                     route = details["route"]

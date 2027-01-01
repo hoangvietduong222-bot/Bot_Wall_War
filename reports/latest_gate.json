@@ -1,0 +1,89 @@
+{
+  "candidate": "v13",
+  "baseline": "atlas",
+  "verdict": "KEEP_BASELINE",
+  "baselines_intact": true,
+  "elapsed_sec": 992.9,
+  "results": [
+    {
+      "gate": "gate1_official_100t",
+      "opponent": "atlas",
+      "matches": 36,
+      "wins": 16,
+      "draws": 0,
+      "losses": 20,
+      "win_rate": 44.44,
+      "score_diff": -63.2,
+      "land_diff": -136.7,
+      "castle_diff": 59.7,
+      "avg_ms": 344.84,
+      "max_ms": 1510.07,
+      "failed_actions": 0,
+      "fallbacks": 0,
+      "by_family": {
+        "A": "4/12",
+        "B": "3/12",
+        "C": "9/12"
+      }
+    },
+    {
+      "gate": "gate2_variants_18",
+      "opponent": "atlas",
+      "matches": 18,
+      "wins": 11,
+      "draws": 0,
+      "losses": 7,
+      "win_rate": 61.11,
+      "score_diff": 29.2,
+      "land_diff": -164.2,
+      "castle_diff": 183.3,
+      "avg_ms": 312.89,
+      "max_ms": 1415.54,
+      "failed_actions": 0,
+      "fallbacks": 0,
+      "by_family": {
+        "A": "2/6",
+        "B": "4/6",
+        "C": "5/6"
+      }
+    },
+    {
+      "gate": "gate2_diverse_16",
+      "opponent": "atlas",
+      "matches": 16,
+      "wins": 10,
+      "draws": 0,
+      "losses": 6,
+      "win_rate": 62.5,
+      "score_diff": 340.0,
+      "land_diff": 93.0,
+      "castle_diff": 58.8,
+      "avg_ms": 94.64,
+      "max_ms": 889.32,
+      "failed_actions": 0,
+      "fallbacks": 0
+    },
+    {
+      "gate": "gate3_stress_200t_3s",
+      "opponent": "v8.1",
+      "matches": 2,
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "win_rate": 50.0,
+      "score_diff": 400.0,
+      "land_diff": -22.5,
+      "castle_diff": 375.0,
+      "avg_ms": 303.36,
+      "max_ms": 802.66,
+      "failed_actions": 0,
+      "fallbacks": 0,
+      "by_family": {
+        "B": "0/1",
+        "C": "1/1"
+      },
+      "live_snapshots_tested": 8,
+      "snapshot_max_ms": 47.81
+    }
+  ]
+}

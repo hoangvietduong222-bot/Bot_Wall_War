@@ -10,7 +10,7 @@ def parse_args(argv=None):
     ap.add_argument("--server", default=SERVER)
     ap.add_argument("--token", default=os.getenv("WALLWAR_TOKEN"),
                     help="Ghi đè WALLWAR_TOKEN (ưu tiên dùng biến môi trường)")
-    ap.add_argument("--bot", choices=("v3", "v5", "v5.1", "v6", "v6.1", "v7", "v7.1", "v8", "v8.1", "v9"), default="v5.1")
+    ap.add_argument("--bot", choices=("v3", "v5", "v5.1", "v6", "v6.1", "v7", "v7.1", "v8", "v8.1", "v9", "v10", "v10.1", "v11", "v12", "v13"), default="v10")
     ap.add_argument("--match", type=int, help="Chỉ chơi ván có id này")
     args = ap.parse_args(argv)
     if not args.token or not args.token.strip():

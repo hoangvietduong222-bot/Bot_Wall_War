@@ -18,10 +18,17 @@ import bot_v71
 import bot_v8
 import bot_v81
 import bot_v9
+import bot_v10
+import bot_v101
+import bot_v11
+import bot_v12
+import bot_v13
 
 PLAYERS = {"v6": bot_v6.Player, "v6.1": bot_v61.Player, "v7": bot_v7.Player,
            "v7.1": bot_v71.Player, "v8": bot_v8.Player,
-           "v8.1": bot_v81.Player, "v9": bot_v9.Player}
+           "v8.1": bot_v81.Player, "v9": bot_v9.Player, "v10": bot_v10.Player,
+           "v10.1": bot_v101.Player, "v11": bot_v11.Player,
+           "v12": bot_v12.Player, "v13": bot_v13.Player}
 POLICIES = {"v3": strategy.decide, "v5": bot_v5.decide, "v5.1": bot_v51.decide}
 
 SAFETY_MARGIN_SEC = 0.5  # Dành sẵn 500ms cho độ trễ mạng & gửi POST
@@ -133,12 +140,21 @@ class Bot(threading.Thread):
             return
         target = cur
 
-        # Tự động tính ngân sách thời gian còn lại của lượt với safety margin 500ms
+        # Tự động co giãn ngân sách theo turnSeconds thực tế (3s Offline LAN vs 5-15s Online)
         turn_sec = float(info.get("turnSeconds", 5))
         elapsed = time.monotonic() - g["turn_seen_at"]
         rate_wait = self.api.next_slot_wait()
-        remaining = turn_sec - elapsed - SAFETY_MARGIN_SEC - rate_wait
-        budget = max(0.15, min(1.5, remaining))
+        if turn_sec <= 3.5:
+            safety = 0.55
+            max_cap = 1.05
+        elif turn_sec <= 6.0:
+            safety = 0.55
+            max_cap = 1.60
+        else:
+            safety = 0.70
+            max_cap = min(2.40, turn_sec * 0.42)
+        remaining = turn_sec - elapsed - safety - rate_wait
+        budget = max(0.15, min(max_cap, remaining))
 
         t0 = time.perf_counter()
         diagnostics = {}

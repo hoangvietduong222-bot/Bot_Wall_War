@@ -1,30 +1,36 @@
-"""Bot WallWar - template Python. Chạy: python main.py --token TOKEN_CUA_DOI
-
-Không cần sửa file này (trừ khi muốn điền sẵn TOKEN/SERVER). Chiến thuật viết trong strategy.py.
-"""
+"""WallWar desktop client. Supply WALLWAR_TOKEN via the environment."""
 import argparse
-import tkinter as tk
-
-from api import Api
-from gui import App
-from runner import Bot
+import os
 
 SERVER = "https://procon-server.2nghin0tram16.workers.dev"
-TOKEN = "team_SBdFm3jnXEUooOHaPbROLtpm9qgMBnZyqA-A0c5uFAY"  # dán token của đội vào đây, hoặc chạy với --token
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--server", default=SERVER)
+    ap.add_argument("--token", default=os.getenv("WALLWAR_TOKEN"),
+                    help="Ghi đè WALLWAR_TOKEN (ưu tiên dùng biến môi trường)")
+    ap.add_argument("--bot", choices=("v3", "v5", "v5.1", "v6", "v6.1", "v7"), default="v5.1")
+    ap.add_argument("--match", type=int, help="Chỉ chơi ván có id này")
+    args = ap.parse_args(argv)
+    if not args.token or not args.token.strip():
+        ap.error("Thiếu WALLWAR_TOKEN hoặc --token")
+    if not args.token.isascii() or any(c.isspace() or not c.isprintable() for c in args.token):
+        ap.error("Token không hợp lệ")
+    return args
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--server", default=SERVER)
-    ap.add_argument("--token", default=TOKEN)
-    ap.add_argument("--match", type=int, default=None, help="chỉ chơi ván có id này")
-    a = ap.parse_args()
-    if not a.token:
-        ap.error("thiếu token: sửa TOKEN trong main.py hoặc chạy với --token")
-    bot = Bot(Api(a.server, a.token), a.match)
-    bot.start()
+    args = parse_args()
+    import tkinter as tk
+    from api import Api
+    from gui import App
+    from runner import Bot
+
+    bot = Bot(Api(args.server, args.token), args.match, version=args.bot)
     root = tk.Tk()
     App(root, bot)
+    bot.start()
     root.mainloop()
 
 

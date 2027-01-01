@@ -16,8 +16,8 @@ import time
 from typing import Callable, Dict, List
 
 # Đảm bảo import được cả simulator ở thư mục gốc và model/rules trong python/
-sys.path.insert(0, r"D:\BotWallWar")
-sys.path.insert(0, r"D:\BotWallWar\python")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / "python"))
 
 from simulator import (
     CASTLE,

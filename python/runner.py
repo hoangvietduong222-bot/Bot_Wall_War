@@ -8,7 +8,15 @@ import time
 import traceback
 
 from model import scores
-from strategy import decide
+import strategy
+import bot_v5
+import bot_v51
+import bot_v6
+import bot_v61
+import bot_v7
+
+PLAYERS = {"v6": bot_v6.Player, "v6.1": bot_v61.Player, "v7": bot_v7.Player}
+POLICIES = {"v3": strategy.decide, "v5": bot_v5.decide, "v5.1": bot_v51.decide}
 
 SAFETY_MARGIN_SEC = 0.5  # Dành sẵn 500ms cho độ trễ mạng & gửi POST
 LOGS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
@@ -34,9 +42,11 @@ class MatchLogger:
 class Bot(threading.Thread):
     """Chơi mọi ván của đội (hoặc chỉ ván --match), lần lượt hỏi trạng thái và gửi hành động."""
 
-    def __init__(self, api, only=None):
+    def __init__(self, api, only=None, version="v5.1"):
         super().__init__(daemon=True)
         self.api, self.only = api, only
+        self.version = version
+        self.policy = None if version in PLAYERS else POLICIES[version]
         self.games = {}  # id -> dict trạng thái ván
         self.msg = "Đang kết nối..."
 
@@ -101,6 +111,7 @@ class Bot(threading.Thread):
         my_sc, opp_sc = scores(info, board)
 
         if t >= turns:
+            g.pop("player", None)
             g["done"], g["status"] = True, "Kết thúc"
             logger.log({
                 "event": "match_end",
@@ -124,7 +135,14 @@ class Bot(threading.Thread):
         budget = max(0.15, min(1.5, remaining))
 
         t0 = time.perf_counter()
-        actions = decide(info, board, time_limit=budget, turn=t)
+        diagnostics = {}
+        extra = {"diagnostics": diagnostics} if self.version != "v3" else {}
+        policy = self.policy
+        if self.version in PLAYERS:
+            if "player" not in g:
+                g["player"] = PLAYERS[self.version]()
+            policy = g["player"].decide
+        actions = policy(info, board, time_limit=budget, turn=t, **extra)
         decide_ms = (time.perf_counter() - t0) * 1000.0
 
         post_deadline = g["turn_seen_at"] + turn_sec - 0.1
@@ -137,6 +155,8 @@ class Bot(threading.Thread):
             deadline=post_deadline,
         )
 
+        if self.version in PLAYERS:
+            g["player"].confirm(t, code == 200)
         # Chỉ đánh dấu đã gửi nếu thành công (200) hoặc lượt đã qua (400); nếu lỗi mạng/5xx thì giữ nguyên để retry!
         if code in (200, 400):
             g["posted"] = t
@@ -144,6 +164,13 @@ class Bot(threading.Thread):
         g["log"] = f"Lượt {target} ({decide_ms:.0f}ms): {'OK' if code == 200 else f'{code} {res}'}"
         logger.log({
             "event": "turn_post",
+            "bot": self.version,
+            "style": diagnostics.get("style"),
+            "opponent_model": diagnostics.get("model"),
+            "opening": diagnostics.get("book"),
+            "branches": diagnostics.get("branches"),
+            "prediction_loss": diagnostics.get("loss"),
+            "fallback_reason": diagnostics.get("reason"),
             "turn": t,
             "target_turn": target,
             "scores": {"me": my_sc, "opp": opp_sc},
